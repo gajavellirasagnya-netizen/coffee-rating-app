@@ -82,12 +82,13 @@ function renderGrid() {
 //   fetch('/api/leaderboard'), then fill the <ol id="board"> with one <li> per coffee showing its
 //   rank, name and votes (createElement + textContent, as in renderGrid). If it fails, leave the
 //   old list and say so in #board-note.
+
 async function loadLeaderboard() {
   try {
     const res = await fetch('/api/leaderboard?limit=5');
 
     if (!res.ok) {
-      throw new Error(`Server answered ${res.status}`);
+      throw new Error('Could not load leaderboard');
     }
 
     const leaders = await res.json();
@@ -96,9 +97,19 @@ async function loadLeaderboard() {
       ...leaders.map((coffee) => {
         const li = document.createElement('li');
 
-        li.textContent =
-          `${coffee.rank}. ${coffee.name} — ${coffee.votes} votes`;
+        const rank = document.createElement('span');
+        rank.className = 'rank';
+        rank.textContent = coffee.rank;
 
+        const name = document.createElement('span');
+        name.className = 'board-name';
+        name.textContent = coffee.name;
+
+        const votes = document.createElement('span');
+        votes.className = 'board-votes';
+        votes.textContent = `${coffee.votes} votes`;
+
+        li.append(rank, name, votes);
         return li;
       })
     );
@@ -109,10 +120,10 @@ async function loadLeaderboard() {
   } catch (error) {
     const note = document.querySelector('#board-note');
     if (note) note.textContent = 'Could not load the leaderboard.';
-
     console.error(error);
   }
 }
+
 
 
 grid.addEventListener('click', async (event) => {
