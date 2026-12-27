@@ -1,8 +1,8 @@
 # Brew Board
 
-A coffee poll: vote for your favourites and watch the counts and the Top 5 change without reloading. The Express API counts one vote per coffee from each browser and never loses a vote.
+A coffee poll: vote for your favourites and watch the counts and the Top 5 change without reloading.
 
-**Live app:** PASTE YOUR RENDER LINK HERE
+**Live app:** https://coffee-rating-app-qf95.onrender.com
 
 **Built for:** Workora Full Stack Development, Task 3 (Coffee Rating Application)
 
@@ -12,7 +12,7 @@ A coffee poll: vote for your favourites and watch the counts and the Top 5 chang
 
 - Twelve coffees with live vote counts
 - One vote per coffee from each browser; a repeat vote is refused
-- Votes show at once and are confirmed by the server
+- Votes show immediately and are confirmed by the server
 - A Top 5 leaderboard where ties share a rank
 - New counts every 10 seconds, without reloading
 
@@ -27,17 +27,17 @@ A coffee poll: vote for your favourites and watch the counts and the Top 5 chang
 
 | Method | Address | What it does |
 |---|---|---|
-| GET | /api/coffees | Every coffee with its votes. `myVote` is true for the ones this voter voted for |
-| POST | /api/coffees/:id/vote | One vote. Send the `X-Voter-Id` header. Answers 200, or 400, 404 or 409 |
-| GET | /api/leaderboard?limit=5 | The most-voted coffees with their rank (limit 1 to 12) |
+| GET | /api/coffees | Every coffee with its votes. |
+| POST | /api/coffees/:id/vote | One vote. Send the `X-Voter-Id` header. |
+| GET | /api/leaderboard?limit=5 | The most-voted coffees with their rank. |
 
-Every error comes back as JSON: `{ "error": "what went wrong" }`.
+Every error comes back as JSON.
 
 ## How I checked it
 
-- `npm run check` runs check-api.mjs against the running server (add a URL to test the live app).
-- WRITE ONE OR TWO LINES ON WHAT ELSE YOU TESTED BY HAND.
+- `npm run check` runs check-api.mjs against the running server.
+- I tested voting, repeat-vote prevention, vote count updates and the Top 5 leaderboard manually.
 
 ## What this project taught me
 
-WRITE TWO OR THREE SENTENCES IN YOUR OWN WORDS: WHAT WAS NEW, WHAT WAS HARD, WHAT YOU WOULD DO NEXT.
+I learned how to connect a frontend to an Express backend using API requests. I also learned how to update vote counts dynamically and prevent duplicate votes. Building the leaderboard helped me understand how backend data can be displayed in a user-friendly way.
